@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herba Sport | Elite Recovery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --card-bg: #161616;
+            --accent-green: #adff2f;
+            --accent-orange: #ff7f50;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent-orange); }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 120px 8% 60px;
+            min-height: 80vh;
+        }
+
+        .hero-content { flex: 1; min-width: 300px; }
+        .hero-content h2 { color: var(--accent-green); font-size: 1rem; text-transform: uppercase; margin-bottom: 10px; }
+        .hero-content h1 { font-size: 4rem; line-height: 1; margin-bottom: 20px; font-weight: 900; }
+        .hero-content h1 span { color: var(--accent-green); }
+
+        .hero-image { flex: 1; min-width: 300px; text-align: center; }
+        .hero-image img { 
+            max-width: 100%; 
+            height: auto; 
+            filter: drop-shadow(0 0 30px rgba(173, 255, 47, 0.2));
+            border-radius: 15px;
+        }
+
+        /* Botones */
+        .btn-main {
+            background: var(--accent-orange);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-main:hover { transform: scale(1.05); background: #ff6a33; }
+
+        /* Grid de Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 8%;
+        }
+
+        .feature-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-top: 4px solid var(--accent-orange);
+            transition: 0.3s;
+        }
+        .feature-box:hover { background: #222; }
+        .feature-box h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .feature-box p { color: var(--text-gray); font-size: 0.9rem; }
+
+        /* Simulador de Compra */
+        .shop-section {
+            display: flex;
+            justify-content: flex-end;
+            padding: 60px 8%;
+        }
+
+        .shop-window {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #333;
+        }
+
+        .price-tag { font-size: 2.5rem; font-weight: 900; color: var(--accent-green); margin: 20px 0; }
+        .input-qty {
+            background: #000;
+            border: 1px solid #444;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        /* Modal / Ventana de Éxito */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--accent-green);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HERBA <span>SPORT</span></div>
+        <button class="btn-main" style="padding: 8px 20px;" onclick="scrollToShop()">Comprar Ya</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content animate__animated animate__fadeInLeft">
+            <h2>Desempeño sin límites</h2>
+            <h1>CONGELA EL <span>DOLOR</span>,<br>SUPERA TU META.</h1>
+            <p style="margin-bottom: 30px; color: var(--text-gray);">Anestesia desinflamatoria de absorción rápida. Diseñada por atletas para atletas que no se detienen.</p>
+            <button class="btn-main" onclick="scrollToShop()">Saber más</button>
+        </div>
+        <div class="hero-image animate__animated animate__fadeInRight">
+            <img src="https://via.placeholder.com/500x400/161616/adff2f?text=TU+ENVASE+AQUÍ" alt="Herba Sport Embase" id="main-img">
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <h3>EFECTO FRÍO</h3>
+            <p>Acción criogénica inmediata que reduce la inflamación en segundos tras el impacto.</p>
+        </div>
+        <div class="feature-box">
+            <h3>ANESTESIA</h3>
+            <p>Fórmula de lidocaína deportiva que bloquea el dolor muscular sin adormecer el músculo.</p>
+        </div>
+        <div class="feature-box">
+            <h3>NATURAL</h3>
+            <p>Extractos herbales que aceleran la recuperación celular después del entrenamiento.</p>
+        </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+        <div class="shop-window animate__animated animate__fadeInUp">
+            <h3 style="text-transform: uppercase; color: var(--text-gray);">Pedido Directo</h3>
+            <div class="price-tag" id="display-price">$25.00</div>
+            
+            <p style="margin-bottom: 10px; font-size: 0.8rem;">CANTIDAD DE EMBASES:</p>
+            <input type="number" id="qty" class="input-qty" value="1" min="1" oninput="calculate()">
+            
+            <button class="btn-main" style="width: 100%;" onclick="openCheckout()">Confirmar Compra</button>
+        </div>
+    </section>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <h2 style="color: var(--accent-green);">¡VENTANA DE PAGO!</h2>
+            <p style="margin: 20px 0;">Tu pedido ha sido procesado en el simulador.</p>
+            <div id="summary" style="margin-bottom: 30px; font-weight: bold;"></div>
+            <button class="btn-main" onclick="closeCheckout()">Finalizar</button>
+        </div>
+    </div>
+
+    <script>
+        const unitPrice = 25.00;
+
+        function calculate() {
+            const qty = document.getElementById('qty').value;
+            const total = (qty * unitPrice).toFixed(2);
+            document.getElementById('display-price').innerText = `$${total}`;
+        }
+
+        function openCheckout() {
+            const qty = document.getElementById('qty').value;
+            const total = (qty * unitPrice).toFixed(2);
+            document.getElementById('summary').innerText = `Total: ${qty} unidades por $${total} USD`;
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function scrollToShop() {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
